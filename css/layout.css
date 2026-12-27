@@ -24,12 +24,9 @@
   gap: 24px;
 }
 .logo {
-  width: 32px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
   flex: none;
-}
-.top .logo {
-  display: none;
 }
 .tabs {
   display: grid;
@@ -73,20 +70,34 @@
   gap: 10px;
   padding: 14px 14px 10px var(--pad);
 }
-.top h1 {
-  font-size: 23px;
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+.brand {
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.top h1 small {
+.brand span {
+  padding-left: 14px;
+  border-left: 1px solid var(--line2);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.brand small {
+  display: block;
   font-size: 14px;
   font-weight: 400;
-  letter-spacing: 0;
   color: var(--muted);
-  margin-left: 6px;
   white-space: nowrap;
+}
+.wordmark {
+  width: 85px;
+  height: 42px;
+  flex: none;
+  color: var(--pine);
+}
+:root[data-theme='dark'] .wordmark {
+  color: #fff;
 }
 .scroll {
   overflow-y: auto;

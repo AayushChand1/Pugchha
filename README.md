@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-with-name-on-dark.svg" />
+  <img src="assets/logo/logo-with-name.svg" alt="Pugchha" width="320" />
+</picture>
+
 # Pugchha
 
 EV trip planner for Nepal. Pick a start, a destination and your electric car, and it tells you whether you will make it, hills included, and where to charge on the way.
@@ -40,7 +45,9 @@ npm test
 
 ```
 index.html            Page structure and icons; lists every stylesheet and script in order
-assets/               Favicon
+assets/
+  favicon.svg         Browser tab icon
+  logo/               Logo for light and dark backgrounds, one colour, and app icons
 css/
   tokens.css          Colours, spacing and shadows for light and dark
   base.css            Reset, text and icons
@@ -106,4 +113,6 @@ The scripts are plain files that share one scope, loaded in the order listed in 
 | Map                    | Leaflet, with Esri map tiles                            |
 | Roads, border and food | © OpenStreetMap contributors                            |
 
-None of these need a key. The public servers have usage limits, so check their terms before heavy use.
+The logo lettering is drawn from Poppins (SIL Open Font License).
+
+None of these services need a key. The public servers have usage limits, so check their terms before heavy use.

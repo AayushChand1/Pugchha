@@ -41,13 +41,9 @@
     padding: 6px 8px 6px var(--pad);
     min-height: 56px;
   }
-  .top .logo {
-    display: block;
-    width: 25px;
-    height: 28px;
-  }
-  .top h1 {
-    font-size: 21px;
+  .wordmark {
+    width: 77px;
+    height: 38px;
   }
   .stage {
     order: 1;
@@ -178,7 +174,7 @@
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .top h1 small {
+  .brand small {
     display: none;
   }
 }
