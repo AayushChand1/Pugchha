@@ -18,6 +18,7 @@ const server = http.createServer((req, res) => {
   let name;
   try {
     name = decodeURIComponent(req.url.split('?')[0]);
+    if (name.includes('\0')) throw Error('bad name');
   } catch {
     return fail(400, 'Bad address');
   }

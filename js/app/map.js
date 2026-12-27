@@ -174,8 +174,9 @@ function drawRoute(fit) {
     p = curProf(),
     css = getComputedStyle(document.documentElement),
     c = (n) => css.getPropertyValue(n).trim();
+  // no switching roads during a live trip: its readings belong to the planned road
   trip.routes.forEach((o, i) => {
-    if (i !== trip.sel)
+    if (i !== trip.sel && view !== 'live')
       L.polyline(o.line, { color: '#6d7d77', weight: 5, opacity: 0.65 })
         .on('click', () => chooseRoute(i))
         .bindTooltip('Use this route')

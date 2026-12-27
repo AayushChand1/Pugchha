@@ -135,7 +135,7 @@ function fixes(r, q) {
           .filter((x, i, a) => a.indexOf(x) === i)
           .join(', ')
           .replace(/, ([^,]*)$/, ' or $1')} could do it.`
-      : "No car in the list can do this road with today's fast chargers. You would need slow charging at a hotel on the way."
+      : `No ${PLUG[S.plug]} car in the list can do this road with today's fast chargers. You would need slow charging at a hotel on the way.`
   }</p>`;
 }
 const costOf = (r) => {
@@ -253,7 +253,19 @@ function renderAlerts(r, p, dep) {
     mEnd = mDep + r.total,
     hilly = p.gain > 800,
     w = wx[dir];
-  if ((mEnd > sun.set + 10 && mDep < sun.set) || mDep >= sun.set || mDep < sun.rise - 20) {
+  if (dir === 'back' && R.go.ok && dep < plus(depOf('go'), R.go.total))
+    add(
+      'bad',
+      'You start back before you arrive',
+      `You reach ${esc(S.pts[S.pts.length - 1].n)} around ${at(depOf('go'), R.go.total)}. Choose a later time to start back.`,
+    );
+  if (mDep < sun.rise - 20 && mEnd <= sun.set + 10)
+    add(
+      'warn',
+      'You set off in the dark',
+      `Sunrise is at ${hm(plus(new Date(0), sun.rise))}. ${sun.rise + r.total <= sun.set ? 'Leave after that to drive in daylight all the way.' : 'Leaving much later would mean arriving after dark.'}`,
+    );
+  else if ((mEnd > sun.set + 10 && mDep < sun.set) || mDep >= sun.set || mDep < sun.rise - 20) {
     const by = sun.set - r.total,
       b =
         by > sun.rise

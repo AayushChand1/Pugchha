@@ -55,6 +55,7 @@ function openTrip(i) {
   sane();
   saveState();
   carOptions();
+  drawChargers();
   trip = null;
   try {
     const x = thaw(t.trip);

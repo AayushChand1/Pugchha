@@ -2,10 +2,11 @@
 const wxCache = {};
 async function weather(prof, dep) {
   const day = iso(dep).slice(0, 10),
-    ahead = (wall(day + 'T00:00') - wall(iso(npNow()).slice(0, 10) + 'T00:00')) / 864e5;
-  if (ahead < 0 || ahead > 14) return null;
+    last = iso(new Date(Date.now() + 15 * 864e5)).slice(0, 10); // the forecast ends 15 days after today's date in UTC
+  if (day < iso(npNow()).slice(0, 10) || day > last) return null;
   const idx = [0, 0.2, 0.4, 0.6, 0.8, 1].map((f) => Math.round(f * (prof.n - 1))),
-    end = iso(plus(wall(day + 'T00:00'), 2880)).slice(0, 10),
+    after = iso(plus(wall(day + 'T00:00'), 2880)).slice(0, 10),
+    end = after < last ? after : last,
     u = `https://api.open-meteo.com/v1/forecast?latitude=${idx.map((i) => prof.pts[i][0].toFixed(3))}&longitude=${idx.map((i) => prof.pts[i][1].toFixed(3))}&hourly=temperature_2m,precipitation,weather_code&timezone=Asia%2FKathmandu&start_date=${day}&end_date=${end}`;
   if (!wxCache[u]) {
     const j = await getJSON(u, 12000);

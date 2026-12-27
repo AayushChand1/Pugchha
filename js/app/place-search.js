@@ -142,7 +142,11 @@ function combo(box, { value, label, holder, onPick, onClear }) {
               f.properties.osm_key
             ] ?? 2;
           on = j.features
-            .filter((f) => f.properties.countrycode === 'NP' && f.properties.name)
+            // a province or district is only a point in the middle of an area, not somewhere to drive to
+            .filter(
+              ({ properties: p }) =>
+                p.countrycode === 'NP' && p.name && !['state', 'county', 'country'].includes(p.type),
+            )
             .sort((a, b) => rk(a) - rk(b))
             .map((f) => ({
               n: f.properties.name,

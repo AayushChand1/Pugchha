@@ -90,9 +90,11 @@ let raf = 0,
   hashT;
 const refresh = () => {
   if (view === 'live') return updateLive();
-  if (raf || !trip || view !== 'result') return;
+  if (raf || !trip) return;
   raf = requestAnimationFrame(() => {
     raf = 0;
+    // the Plan screen works everything out again when you come back to it
+    if (!trip || view !== 'result' || tab !== 'plan') return;
     compute();
     render();
     drawRoute(false);
@@ -109,6 +111,7 @@ async function planTrip() {
     if (f) f.focus();
     return;
   }
+  pauseLive();
   const me = ++job,
     pts = S.pts.map((p) => ({ ...p })),
     key = tripKey(pts),
@@ -149,7 +152,7 @@ async function planTrip() {
     if (me !== job) return;
     show(0);
     const rt = t.routes[t.sel];
-    if (map) {
+    if (map && tab === 'plan') {
       routeLay.clearLayers();
       L.polyline(rt.line, { color: '#0b6b57', weight: 6, opacity: 0.7 }).addTo(routeLay);
       map.fitBounds(L.latLngBounds(rt.line), { padding: [40, 40], animate: false });
@@ -169,13 +172,15 @@ async function planTrip() {
       });
     compute();
     setView('result');
-    render();
-    drawRoute(true);
+    if (tab === 'plan') {
+      render();
+      drawRoute(true);
+    }
     writeHash();
   } catch (e) {
     if (me !== job) return;
     setView('form');
-    markEnds();
+    if (tab === 'plan') markEnds();
     if (!(e instanceof Oops)) console.error(e);
     const b = $('formErr') || Object.assign(document.createElement('div'), { id: 'formErr' });
     b.innerHTML = `<div class="verdict bad" role="alert">${ico('warn')}<h3>Could not plan this trip</h3><p>${esc(e instanceof Oops ? e.message : 'Something went wrong. Please try again.')}</p></div>`;
@@ -212,8 +217,10 @@ async function chooseRoute(i) {
     wx = {};
     cachePut(t);
     compute();
-    render();
-    drawRoute(true);
+    if (tab === 'plan') {
+      render();
+      drawRoute(true);
+    }
     loadWx().then(() => {
       if (me === job) refresh();
     });

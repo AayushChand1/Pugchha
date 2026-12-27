@@ -370,6 +370,14 @@ function endLive() {
     }
   }
 }
+/* Leave the live trip for another plan. It stays saved, so the form can offer to continue it. */
+function pauseLive() {
+  if (!live) return;
+  stopWatch();
+  live = null;
+  view = 'form';
+  placeChart();
+}
 function showResume() {
   const l = store.get('live', null),
     b = $('resume'),
@@ -387,6 +395,7 @@ async function resumeLive() {
   carOptions();
   renderRoute();
   syncForm();
+  drawChargers();
   trip = null;
   await planTrip();
   if (!trip || view !== 'result') return;

@@ -42,6 +42,7 @@ const ACT = {
     const ll = ctxLL,
       i = +e.dataset.to ? S.pts.length - 1 : 0;
     map.closePopup();
+    pauseLive();
     if (tab !== 'plan') setTab('plan');
     job++;
     setView('form');
@@ -248,6 +249,8 @@ document.addEventListener('click', (e) => {
     syncForm();
   }
 });
+// a shared link pasted into this tab changes only the part after #, which does not reload the page by itself
+addEventListener('hashchange', () => location.reload());
 let nearT;
 document.addEventListener('input', (e) => {
   const t = e.target,

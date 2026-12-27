@@ -12,12 +12,15 @@ function renderNearForm() {
       findNear();
     },
     onClear: () => {
+      nearJob++; // drop any search still running
       near = { at: null, list: null, err: '' };
       drawNearList();
     },
   });
   $('nearCar').innerHTML =
     `Showing ${plugTag(S.plug)} chargers for your ${esc(myCar().full.split(' · ')[0])}. Change the car under Plan.`;
+  // a list made for the other plug would send the driver to a charger that does not fit
+  if (near.at && near.list && near.plug !== S.plug) return findNear();
   drawNearList();
   if (near.list) drawNear();
 }
@@ -28,6 +31,7 @@ async function findNear() {
     k = S.plug === 'gbt' ? 4 : 3,
     min = +S.nearKw;
   near.list = 'busy';
+  near.plug = S.plug;
   drawNearList();
   let l = STATIONS.map((s, id) => ({ id, s, kw: s[k], air: Engine.hav(o, [s[1], s[2]]) / 1000 }))
     .filter((c) => c.kw > 0 && c.kw >= min && !isBroken(c.id))
