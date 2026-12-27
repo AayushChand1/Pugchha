@@ -17,6 +17,8 @@
   .foot,
   .mini,
   .no-print,
+  .helpbtn,
+  .hint .linkbtn,
   .toast {
     display: none !important;
   }

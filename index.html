@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/chart.css" />
     <link rel="stylesheet" href="css/map.css" />
     <link rel="stylesheet" href="css/feedback.css" />
+    <link rel="stylesheet" href="css/help.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/print.css" />
     <script src="js/app/theme.js"></script>
@@ -104,6 +105,38 @@
         </symbol>
         <symbol id="i-nav" viewBox="0 0 24 24"><path d="M20.500 3.500L3.500 10.800l7 2.700 2.700 7z" /></symbol>
         <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V8.500h16V17h-3M7 14h10v7H7z" /></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M9.2 9.5a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.4 1.1-1.4 2.1M12 17v.1" />
+        </symbol>
+        <symbol id="i-ccs" viewBox="0 0 32 32">
+          <path
+            d="M10.2 2.8h11.6A8.3 8.3 0 0 1 24 16a6.6 6.6 0 0 1-1.9 13.2H9.9A6.6 6.6 0 0 1 8 16a8.3 8.3 0 0 1 2.2-13.2z"
+          />
+          <g fill="currentColor" stroke="none">
+            <circle cx="13.3" cy="6.4" r="1.1" />
+            <circle cx="18.7" cy="6.4" r="1.1" />
+            <circle cx="10.9" cy="10.3" r="1.4" />
+            <circle cx="16" cy="10.3" r="1.4" />
+            <circle cx="21.1" cy="10.3" r="1.4" />
+            <circle cx="13.3" cy="14.2" r="1.4" />
+            <circle cx="18.7" cy="14.2" r="1.4" />
+            <circle cx="11" cy="22.6" r="2.7" />
+            <circle cx="21" cy="22.6" r="2.7" />
+          </g>
+        </symbol>
+        <symbol id="i-gbt" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="13.2" />
+          <g fill="currentColor" stroke="none">
+            <circle cx="12.8" cy="7.6" r="1.3" />
+            <circle cx="19.2" cy="7.6" r="1.3" />
+            <circle cx="9.7" cy="14.2" r="2.9" />
+            <circle cx="22.3" cy="14.2" r="2.9" />
+            <circle cx="16" cy="22.8" r="2.3" />
+            <circle cx="10.1" cy="21.9" r="1.2" />
+            <circle cx="21.9" cy="21.9" r="1.2" />
+          </g>
+        </symbol>
         <symbol id="i-moon" viewBox="0 0 24 24">
           <path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z" />
         </symbol>
@@ -181,6 +214,9 @@
             <svg class="wordmark" aria-hidden="true"><use href="#wordmark" /></svg>
             <span>Pugchha <small>EV trips in Nepal</small></span>
           </h1>
+          <button class="linkbtn helpbtn" data-act="help" aria-label="Help">
+            <svg class="i" aria-hidden="true"><use href="#i-help" /></svg><span>Help</span>
+          </button>
           <button class="iconbtn" data-act="theme" aria-label="Switch between light and dark">
             <svg class="i"><use href="#i-moon" /></svg>
           </button>
@@ -225,10 +261,20 @@
               <select class="field" id="car" data-k="car"></select>
               <div class="l gap" id="plugL">Fast-charging plug</div>
               <div class="seg" role="radiogroup" aria-labelledby="plugL">
-                <label><input type="radio" name="plug" data-k="plug" value="ccs" /><span>CCS2</span></label
-                ><label><input type="radio" name="plug" data-k="plug" value="gbt" /><span>GB/T</span></label>
+                <label
+                  ><input type="radio" name="plug" data-k="plug" value="ccs" /><span class="plug-pick"
+                    ><svg class="i" aria-hidden="true"><use href="#i-ccs" /></svg>CCS2</span
+                  ></label
+                ><label
+                  ><input type="radio" name="plug" data-k="plug" value="gbt" /><span class="plug-pick"
+                    ><svg class="i" aria-hidden="true"><use href="#i-gbt" /></svg>GB/T</span
+                  ></label
+                >
               </div>
-              <p class="hint" id="plugHint"></p>
+              <p class="hint">
+                <span id="plugHint"></span>
+                <button class="linkbtn" data-act="help" data-at="helpPlug">Which plug is mine?</button>
+              </p>
               <div class="sl gap">
                 <label class="l" for="start">Battery when you leave</label><output></output
                 ><input type="range" id="start" min="10" max="100" data-k="start" data-u="%" data-batt />
@@ -528,11 +574,11 @@
               <div id="savedOut"></div>
             </div>
           </section>
-          <p class="credit">
-            Tool by <a href="https://aayush-chand.com.np/" target="_blank" rel="noopener">Aayush Chand</a>
-          </p>
         </div>
         <div class="foot" id="foot"><button class="btn pri" id="mainBtn" data-act="plan">Plan my trip</button></div>
+        <p class="credit">
+          Made by <a href="https://aayush-chand.com.np/" target="_blank" rel="noopener">Aayush Chand</a>
+        </p>
       </aside>
 
       <main class="stage" id="stage">
@@ -578,6 +624,155 @@
           ><button class="btn pri" value="ok">Use this car</button>
         </div>
       </form>
+    </dialog>
+    <dialog id="help" class="help" aria-labelledby="helpT">
+      <header>
+        <h2 id="helpT">How to use Pugchha</h2>
+        <button class="iconbtn" data-act="helpx" aria-label="Close help">
+          <svg class="i" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </header>
+      <div class="body" id="helpBody">
+        <p class="lead">
+          Pugchha tells you whether your electric car can make a trip in Nepal, hills included, and where to charge on
+          the way. पुग्छ means “it gets there”.
+        </p>
+        <section>
+          <h3>Plan a trip</h3>
+          <ol>
+            <li>
+              <div>
+                <b>Choose where you start and where you are going.</b> Type a place, or press and hold on the map
+                (right-click on a computer).
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>Pick your car and its plug,</b> then set the battery you will leave with. If your car is not listed,
+                use “Enter my own car”.
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>Open Trip details</b> to set the time, people, luggage, AC and road condition. They all change how
+                far you can go.
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>Press Plan my trip.</b> You get a clear yes or no, the charging stops, and a backup for each stop
+                where there is one in reach.
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>Press Start live trip when you set off.</b> Enter your real battery level as you drive, and the plan
+                updates.
+              </div>
+            </li>
+          </ol>
+        </section>
+        <section>
+          <h3>What each section does</h3>
+          <ul>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-route" /></svg>
+              <div><b>Plan.</b> Checks one trip and picks the charging stops.</div>
+            </li>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-range" /></svg>
+              <div><b>Range.</b> Shows how far your battery goes on the main roads, one way and there and back.</div>
+            </li>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-bolt" /></svg>
+              <div><b>Chargers.</b> Finds fast chargers near you that fit your plug.</div>
+            </li>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-save" /></svg>
+              <div><b>Saved.</b> Keeps trips on this device, so they open without internet.</div>
+            </li>
+          </ul>
+        </section>
+        <section id="helpPlug">
+          <h3>Which plug does my car have?</h3>
+          <div class="plugs">
+            <div>
+              <svg class="i" aria-hidden="true"><use href="#i-ccs" /></svg><b>CCS2</b>
+              <p>A rounded top with small pins, and two large pins below it.</p>
+            </div>
+            <div>
+              <svg class="i" aria-hidden="true"><use href="#i-gbt" /></svg><b>GB/T</b>
+              <p>One round socket with all the pins inside it.</p>
+            </div>
+          </div>
+          <p class="hint">
+            Open the fast-charging flap on your car and compare. The same model can come with either plug, so check
+            yours. GB/T cars often have a second, smaller socket for slow charging.
+          </p>
+        </section>
+        <section>
+          <h3>What the colours mean</h3>
+          <ul>
+            <li>
+              <i class="key" style="background: var(--hi)"></i>
+              <div>On a planned route: battery at 40% or more. On the Range map: you can drive there and back.</div>
+            </li>
+            <li>
+              <i class="key" style="background: var(--mid)"></i>
+              <div>Battery between 20% and 40%.</div>
+            </li>
+            <li>
+              <i class="key" style="background: var(--low)"></i>
+              <div>Battery under 20%.</div>
+            </li>
+            <li>
+              <i class="key" style="background: var(--blue)"></i>
+              <div>On the Range map: you can get there, but must charge before coming back.</div>
+            </li>
+            <li>
+              <i class="key" style="background: var(--dot)"></i>
+              <div>A fast charger that fits your plug. Bigger dots are more powerful.</div>
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h3>Before you rely on it</h3>
+          <ul>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-info" /></svg>
+              <div>
+                <b>These are estimates.</b> They use distance, climbs, weather, load and road condition. If your car
+                uses more than predicted, raise “Adjust energy use” under Battery limits and prices.
+              </div>
+            </li>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-warn" /></svg>
+              <div>
+                <b>Chargers are not live.</b> They come from a fixed list, so phone ahead. If one is broken, mark it
+                “Not working” and your trips will skip it.
+              </div>
+            </li>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-ok" /></svg>
+              <div>
+                <b>Keep a reserve.</b> 15% or more is sensible in the hills, for detours, jams and closed chargers.
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h3>Data and privacy</h3>
+          <p id="helpData"></p>
+          <p class="hint">
+            Roads, food and sights: © OpenStreetMap contributors. Routes: OSRM. Heights and weather: Open-Meteo. Place
+            search: Photon. Map: Esri.
+          </p>
+          <p class="hint">
+            Your saved trips and settings stay in this browser. To plan a trip, the places you choose are sent to the
+            route, height, weather, search and map services above.
+          </p>
+        </section>
+      </div>
     </dialog>
   </body>
 </html>

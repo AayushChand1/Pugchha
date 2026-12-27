@@ -111,7 +111,8 @@ function stopPick() {
   $('pick').hidden = true;
   if (map) map.getContainer().style.cursor = '';
 }
-const plugs = (s) => [s[3] > 0 && `CCS2 ${s[3]} kW`, s[4] > 0 && `GB/T ${s[4]} kW`].filter(Boolean).join(', ');
+const plugs = (s) =>
+  [s[3] > 0 && `${plugTag('ccs')} ${s[3]} kW`, s[4] > 0 && `${plugTag('gbt')} ${s[4]} kW`].filter(Boolean).join('<br>');
 const dirURL = (ll) => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}&travelmode=driving`,
   lookURL = (s) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0] + ', ' + s[5] + ', Nepal')}`;
@@ -127,7 +128,7 @@ function popup(id) {
       !b &&
       curRoute().near.some((c) => c.id === id),
     st = on && cur().stops.some((x) => x.id === id);
-  return `<h4>${esc(s[0])}</h4><div style="color:var(--muted)">${esc(s[5])}<br>${plugs(s)}${fits ? '' : `<br>No ${PLUG[S.plug]} plug for your car`}${b ? '<br><b>You marked this as not working</b>' : ''}${foodTag(id) ? `<br>${foodTag(id)}` : ''}</div><div class="mini" style="margin:10px 0 0">${on && !st ? `<button class="btn sm pri" data-act="must" data-id="${id}">Charge here</button>` : ''}<a class="btn sm" target="_blank" rel="noopener" href="${dirURL([s[1], s[2]])}">Directions</a><button class="btn sm" data-act="broken" data-id="${id}">${b ? 'It works again' : 'Not working'}</button></div>`;
+  return `<h4>${esc(s[0])}</h4><div style="color:var(--muted)">${esc(s[5])}<br>${plugs(s)}${fits ? '' : `<br>No ${plugTag(S.plug)} plug for your car`}${b ? '<br><b>You marked this as not working</b>' : ''}${foodTag(id) ? `<br>${foodTag(id)}` : ''}</div><div class="mini" style="margin:10px 0 0">${on && !st ? `<button class="btn sm pri" data-act="must" data-id="${id}">Charge here</button>` : ''}<a class="btn sm" target="_blank" rel="noopener" href="${dirURL([s[1], s[2]])}">Directions</a><button class="btn sm" data-act="broken" data-id="${id}">${b ? 'It works again' : 'Not working'}</button></div>`;
 }
 const dotScale = () => {
   const z = map.getZoom();

@@ -16,8 +16,8 @@ function renderNearForm() {
       drawNearList();
     },
   });
-  $('nearCar').textContent =
-    `Showing ${PLUG[S.plug]} chargers for your ${myCar().full.split(' · ')[0]}. Change the car under Plan.`;
+  $('nearCar').innerHTML =
+    `Showing ${plugTag(S.plug)} chargers for your ${esc(myCar().full.split(' · ')[0])}. Change the car under Plan.`;
   drawNearList();
   if (near.list) drawNear();
 }
@@ -104,7 +104,7 @@ function drawNearList() {
                 : a < 8
                   ? ['warn', `Risky, arrive ${pc(a)}`]
                   : ['ok', `Arrive with ${pc(a)}`];
-          return `<div class="st"><div class="hd"><h3><span class="nb">${i + 1}</span>${esc(c.s[0])}</h3><b>${kmT(c.km)} km</b></div><p class="hint" style="margin:2px 0 8px">${esc(c.s[5])}, ${c.kw} kW, about ${dur(Math.max(1, c.min))}${foodTag(c.id) ? `<br>${foodTag(c.id)}` : ''}</p><span class="tag ${t[0]}">${t[1]}</span><div class="mini" style="margin-top:6px"><a class="linkbtn" target="_blank" rel="noopener" href="${dirURL([c.s[1], c.s[2]])}">Directions</a><a class="linkbtn" target="_blank" rel="noopener" href="${lookURL(c.s)}">Phone and photos</a><button class="linkbtn" data-act="broken" data-id="${c.id}">Not working</button></div></div>`;
+          return `<div class="st"><div class="hd"><h3><span class="nb">${i + 1}</span>${esc(c.s[0])}</h3><b>${kmT(c.km)} km</b></div><p class="hint" style="margin:2px 0 8px">${esc(c.s[5])}, ${c.kw} kW ${plugTag(S.plug)}, about ${dur(Math.max(1, c.min))}${foodTag(c.id) ? `<br>${foodTag(c.id)}` : ''}</p><span class="tag ${t[0]}">${t[1]}</span><div class="mini" style="margin-top:6px"><a class="linkbtn" target="_blank" rel="noopener" href="${dirURL([c.s[1], c.s[2]])}">Directions</a><a class="linkbtn" target="_blank" rel="noopener" href="${lookURL(c.s)}">Phone and photos</a><button class="linkbtn" data-act="broken" data-id="${c.id}">Not working</button></div></div>`;
         })
         .join('');
   b.hidden = !bad.length;

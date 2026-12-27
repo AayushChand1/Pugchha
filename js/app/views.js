@@ -155,10 +155,10 @@ function syncForm() {
   $$('input[type=range]').forEach(paint);
   $$('.step').forEach((b) => (b.querySelector('output').textContent = S[b.dataset.step] + (b.dataset.u || '')));
   const c = getCar();
-  $('plugHint').textContent =
+  $('plugHint').innerHTML =
     S.plug !== c.plug
-      ? `Most ${c.full.split(' · ')[0]} cars here use ${PLUG[c.plug]}. Check the socket on yours.`
-      : 'Check the socket on your car. Many Chinese imports and vans use GB/T.';
+      ? `Most ${esc(c.full.split(' · ')[0])} cars here use ${plugTag(c.plug)}. Check the socket on yours.`
+      : 'Check the socket on your car. Many Chinese imports and vans use ' + plugTag('gbt') + '.';
   $('customBtn').textContent = S.custom
     ? S.car === 'custom'
       ? 'Edit my car'

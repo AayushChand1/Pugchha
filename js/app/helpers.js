@@ -35,6 +35,8 @@ const store = {
 };
 const inNepal = (ll) => ll[0] >= 26.3 && ll[0] <= 30.5 && ll[1] >= 80 && ll[1] <= 88.3;
 const PLUG = { ccs: 'CCS2', gbt: 'GB/T' };
+/* A plug's name with its icon. */
+const plugTag = (k) => `<span class="socket">${ico(k)}${PLUG[k]}</span>`;
 let toastT;
 const toast = (m) => {
   const t = $('toast');

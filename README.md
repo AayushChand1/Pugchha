@@ -7,7 +7,7 @@
 
 EV trip planner for Nepal. Pick a start, a destination and your electric car, and it tells you whether you will make it, hills included, and where to charge on the way.
 
-Tool by [Aayush Chand](https://aayush-chand.com.np/).
+Made by [Aayush Chand](https://aayush-chand.com.np/).
 
 ## What it does
 
@@ -16,6 +16,7 @@ Tool by [Aayush Chand](https://aayush-chand.com.np/).
 - **Range:** shows how far your battery goes on the main roads, one way and there and back.
 - **Chargers:** finds fast chargers near you that fit your plug.
 - **Saved:** keeps trips in your browser, so they open without internet.
+- **Help:** explains how to plan a trip, how to tell the plugs apart, what the colours mean and where the data comes from.
 
 Results are estimates. Charger details come from a fixed list, not live status, so phone ahead before you depend on one.
 
@@ -60,6 +61,7 @@ css/
   chart.css           Battery and height chart
   map.css             Map markers, popups and legend
   feedback.css        Messages, loading steps, charger lists and dialog
+  help.css            Plug labels and the Help window
   responsive.css      Phones and tablets
   print.css           Printed trip sheet
 js/

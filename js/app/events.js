@@ -32,6 +32,12 @@ const ACT = {
     markEnds();
   },
   pickx: () => stopPick(),
+  help: (e) => {
+    $('help').showModal();
+    const at = e.dataset.at && $(e.dataset.at);
+    $('helpBody').scrollTop = at ? at.offsetTop - $('helpBody').offsetTop : 0;
+  },
+  helpx: () => $('help').close(),
   ctx: (e) => {
     const ll = ctxLL,
       i = +e.dataset.to ? S.pts.length - 1 : 0;
@@ -333,6 +339,8 @@ document.addEventListener('focusout', (e) => {
   if (was && was.slice(0, 16) !== t.value)
     toast(`That time has passed, so it is now ${dayName(wall(t.value))} at ${hm(wall(t.value))}.`);
 });
+// a click outside the Help window closes it
+$('help').addEventListener('click', (e) => e.target === $('help') && $('help').close());
 $('dCmp').addEventListener('toggle', () => {
   if ($('dCmp').open) renderCompare();
 });

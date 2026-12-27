@@ -126,13 +126,18 @@ dialog h2 {
   border-top: 1px solid var(--line);
 }
 .credit {
-  font-size: 14.5px;
+  font-size: 14px;
+  line-height: 1.3;
   color: var(--muted);
   text-align: center;
-  margin-top: 16px;
+  background: var(--surface);
+  padding: 2px var(--pad) max(6px, env(safe-area-inset-bottom));
 }
 .credit a {
   display: inline-block;
-  padding: 10px 4px;
+  padding: 7px 2px;
   font-weight: 600;
+}
+.foot[hidden] + .credit {
+  border-top: 1px solid var(--line);
 }

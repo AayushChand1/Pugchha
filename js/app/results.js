@@ -188,7 +188,7 @@ function renderTimeline(r, p, dep, ends) {
       bs = b && STATIONS[b.id],
       tb = b ? null : Engine.turnBack(r, p, x);
     h += leg(i, x.i, s, x.arr);
-    h += `<li class="stop">${stone(p.D[x.i] / 1000)}<div><h4>${esc(t[0])}</h4><div class="meta">${esc(t[5])}, ${x.site} kW ${PLUG[S.plug]}${x.det > 300 ? `, ${kmT(x.det / 1000)} km off the road` : ''}</div>
+    h += `<li class="stop">${stone(p.D[x.i] / 1000)}<div><h4>${esc(t[0])}</h4><div class="meta">${esc(t[5])}, ${x.site} kW ${plugTag(S.plug)}${x.det > 300 ? `, ${kmT(x.det / 1000)} km off the road` : ''}</div>
       <div class="chg"><span>${pc(x.arr)}</span><div class="bar"><i style="width:${x.arr}%"></i><b style="left:${x.arr}%;width:${Math.max(0, x.dep - x.arr)}%"></b></div><span>${pc(x.dep)}</span></div>
       ${x.min < 1 ? '<div class="meta" style="margin-bottom:12px">You already have enough here, so charging is optional.</div>' : `<dl class="facts"><div><dt>Arrive</dt><dd>${at(dep, x.at)}</dd></div><div><dt>Charge</dt><dd>${dur(x.min)}</dd></div><div><dt>Leave</dt><dd>${at(dep, x.leave)}</dd></div><div><dt>Cost</dt><dd>${rs(x.kwh * S.pPub)}</dd></div></dl>`}
       ${tb && tb.i >= x.i ? turnText(tb, p, null, x) : `<div class="plan-b ${b ? '' : 'no'}">${b ? `<b>If it is busy or broken:</b> ${esc(bs[0])}, ${kmT(Math.max(0.1, b.km))} km ${b.ahead ? 'further on' : 'back'}, ${b.site} kW. You would get there with ${pc(b.arr)}.` : '<b>No backup in reach.</b> If this charger is down you would be stuck here, so phone before you set off.'}</div>${turnText(tb, p, null, x)}`}
