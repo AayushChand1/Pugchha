@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Pugchha: EV Trip Planner for Nepal</title>
+    <meta name="author" content="Aayush Chand" />
+    <meta
+      name="description"
+      content="Check whether your electric car can make a trip in Nepal, hills included, and where to charge."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://router.project-osrm.org" crossorigin />
+    <link rel="preconnect" href="https://api.open-meteo.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&family=Anek+Latin:wght@400..700&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/controls.css" />
+    <link rel="stylesheet" href="css/route-field.css" />
+    <link rel="stylesheet" href="css/results.css" />
+    <link rel="stylesheet" href="css/timeline.css" />
+    <link rel="stylesheet" href="css/chart.css" />
+    <link rel="stylesheet" href="css/map.css" />
+    <link rel="stylesheet" href="css/feedback.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/print.css" />
+    <script src="js/app/theme.js"></script>
+
+    <!-- Plain scripts, loaded in this order. No build step, so the page also opens with a double-click. -->
+    <script defer src="js/data/stations.js"></script>
+    <script defer src="js/data/cars.js"></script>
+    <script defer src="js/data/places.js"></script>
+    <script defer src="js/data/border.js"></script>
+    <script defer src="js/data/amenities.js"></script>
+    <script defer src="js/data/road-network.js"></script>
+    <script defer src="js/engine.js"></script>
+    <script defer src="js/app/helpers.js"></script>
+    <script defer src="js/app/state.js"></script>
+    <script defer src="js/app/routing.js"></script>
+    <script defer src="js/app/trip-cache.js"></script>
+    <script defer src="js/app/weather.js"></script>
+    <script defer src="js/app/place-search.js"></script>
+    <script defer src="js/app/map.js"></script>
+    <script defer src="js/app/trip.js"></script>
+    <script defer src="js/app/views.js"></script>
+    <script defer src="js/app/results.js"></script>
+    <script defer src="js/app/while-charging.js"></script>
+    <script defer src="js/app/range.js"></script>
+    <script defer src="js/app/live-trip.js"></script>
+    <script defer src="js/app/chart.js"></script>
+    <script defer src="js/app/nearby.js"></script>
+    <script defer src="js/app/saved-share.js"></script>
+    <script defer src="js/app/events.js"></script>
+    <script defer src="js/app/main.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-swap" viewBox="0 0 24 24">
+          <path d="M7 4v16M7 20l-3.5-3.5M7 20l3.5-3.5M17 20V4M17 4l-3.5 3.5M17 4l3.5 3.5" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-loc" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="6.5" />
+          <path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M12 21.5s7-6.3 7-11.7a7 7 0 1 0-14 0c0 5.4 7 11.700 7 11.700z" />
+          <circle cx="12" cy="9.800" r="2.400" />
+        </symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.500L5 13.500h6l-1 8 8-11h-6z" /></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5.200l3.200 2" />
+        </symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6" /></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
+        <symbol id="i-ok" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.500" />
+          <path d="M7.500 12.500l3 3 6-6.500" />
+        </symbol>
+        <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.500L2.500 20h19zM12 10v4.500M12 17.300v.1" /></symbol>
+        <symbol id="i-no" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.500" />
+          <path d="M8.500 8.500l7 7M15.500 8.500l-7 7" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.500" />
+          <path d="M12 11v5.500M12 7.500v.1" />
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3.500h12v17l-6-4.500-6 4.500z" /></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24">
+          <path d="M12 15V3M8 6.500L12 3l4 3.500M5 11.500V20h14v-8.500" />
+        </symbol>
+        <symbol id="i-nav" viewBox="0 0 24 24"><path d="M20.500 3.500L3.500 10.800l7 2.700 2.700 7z" /></symbol>
+        <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V8.500h16V17h-3M7 14h10v7H7z" /></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z" />
+        </symbol>
+        <symbol id="i-fork" viewBox="0 0 24 24">
+          <path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 3v18M17 21v-7h-2.500V8c0-3 1-5 2.500-5z" />
+        </symbol>
+        <symbol id="i-queue" viewBox="0 0 24 24">
+          <path
+            d="M4 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14M2.500 20h12M7 8h3M13 11h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-3-3"
+          />
+        </symbol>
+        <symbol id="i-route" viewBox="0 0 24 24">
+          <circle cx="6" cy="18.500" r="2.500" />
+          <circle cx="18" cy="5.500" r="2.500" />
+          <path d="M8.500 18.500H16a3.250 3.250 0 0 0 0-6.500H8a3.250 3.250 0 0 1 0-6.500h7.500" />
+        </symbol>
+        <symbol id="i-range" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.500" />
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 12v.1" />
+        </symbol>
+        <symbol id="logo" viewBox="0 0 32 36">
+          <path d="M2 36V15a14 14 0 0 1 28 0v21z" fill="#fff" stroke="#0e2b25" stroke-width="1.200" />
+          <path d="M2 20v-5a14 14 0 0 1 28 0v5z" fill="#ffb81f" />
+          <path d="M18 5L9.500 19H15l-1.500 12L23 16.500h-5.500z" fill="#0e2b25" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="app" id="app">
+      <aside class="side" aria-label="Trip planner">
+        <div class="rail">
+          <svg class="logo" aria-hidden="true"><use href="#logo" /></svg>
+          <div class="tabs" role="tablist" aria-label="Sections">
+            <button role="tab" data-act="tab" data-tab="plan" aria-selected="true">
+              <svg class="i" aria-hidden="true"><use href="#i-route" /></svg>Plan
+            </button>
+            <button role="tab" data-act="tab" data-tab="range" aria-selected="false">
+              <svg class="i" aria-hidden="true"><use href="#i-range" /></svg>Range
+            </button>
+            <button role="tab" data-act="tab" data-tab="near" aria-selected="false">
+              <svg class="i" aria-hidden="true"><use href="#i-bolt" /></svg>Chargers
+            </button>
+            <button role="tab" data-act="tab" data-tab="saved" aria-selected="false">
+              <svg class="i" aria-hidden="true"><use href="#i-save" /></svg>Saved
+            </button>
+          </div>
+        </div>
+        <header class="top">
+          <svg class="logo" aria-hidden="true"><use href="#logo" /></svg>
+          <h1>Pugchha <small>EV trips in Nepal</small></h1>
+          <button class="iconbtn" data-act="theme" aria-label="Switch between light and dark">
+            <svg class="i"><use href="#i-moon" /></svg>
+          </button>
+        </header>
+        <div class="scroll" id="scroll">
+          <section id="vForm">
+            <div class="card res" id="resume" hidden></div>
+            <div class="card">
+              <h2 class="big">Where are you going?</h2>
+              <div class="routebox">
+                <div class="route" id="route"></div>
+                <button class="iconbtn swapbtn" data-act="swap" aria-label="Swap start and destination">
+                  <svg class="i"><use href="#i-swap" /></svg>
+                </button>
+              </div>
+              <button class="linkbtn" style="margin: 6px 0 2px -8px" data-act="addvia" id="addvia">
+                <svg class="i"><use href="#i-plus" /></svg>Add a stop on the way
+              </button>
+              <label class="sw"
+                ><span>Plan the way back too</span><input type="checkbox" role="switch" data-k="ret"
+              /></label>
+              <div id="retBox" hidden>
+                <label class="sw"
+                  ><span>I can charge at the destination<small>At a hotel or home, before driving back</small></span
+                  ><input type="checkbox" role="switch" data-k="retCharge"
+                /></label>
+                <div class="sl" id="retSocBox">
+                  <label class="l" for="retSoc">Battery when you start back</label><output></output
+                  ><input type="range" id="retSoc" min="20" max="100" data-k="retSoc" data-u="%" data-batt />
+                </div>
+                <label class="l gap" for="retDepart">Start back at</label
+                ><input class="field" type="datetime-local" id="retDepart" data-k="retDepart" />
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Your car</h2>
+              <div class="lr">
+                <label class="l" for="car">Model</label
+                ><button class="linkbtn" data-act="custom" id="customBtn">Enter my own car</button>
+              </div>
+              <select class="field" id="car" data-k="car"></select>
+              <div class="l gap" id="plugL">Fast-charging plug</div>
+              <div class="seg" role="radiogroup" aria-labelledby="plugL">
+                <label><input type="radio" name="plug" data-k="plug" value="ccs" /><span>CCS2</span></label
+                ><label><input type="radio" name="plug" data-k="plug" value="gbt" /><span>GB/T</span></label>
+              </div>
+              <p class="hint" id="plugHint"></p>
+              <div class="sl gap">
+                <label class="l" for="start">Battery when you leave</label><output></output
+                ><input type="range" id="start" min="10" max="100" data-k="start" data-u="%" data-batt />
+              </div>
+            </div>
+
+            <details class="card" id="dTrip">
+              <summary>
+                Trip details<span class="sum" id="sumTrip"></span><svg class="i"><use href="#i-down" /></svg>
+              </summary>
+              <label class="l" for="depart">Leaving at (Nepal time)</label
+              ><input class="field" type="datetime-local" id="depart" data-k="depart" />
+              <div class="row gap">
+                <div>
+                  <div class="l">People in the car</div>
+                  <div class="step" data-step="people" data-min="1" data-max="18">
+                    <button aria-label="Fewer people">−</button><output></output
+                    ><button aria-label="More people">+</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="l">Luggage</div>
+                  <div class="step" data-step="luggage" data-min="0" data-max="600" data-by="10" data-u=" kg">
+                    <button aria-label="Less luggage">−</button><output></output
+                    ><button aria-label="More luggage">+</button>
+                  </div>
+                </div>
+              </div>
+              <label class="sw gap"
+                ><span>AC or heater on</span><input type="checkbox" role="switch" data-k="ac"
+              /></label>
+              <div class="l gap" id="roadL">Road condition</div>
+              <div class="seg" role="radiogroup" aria-labelledby="roadL">
+                <label><input type="radio" name="road" data-k="road" value="smooth" /><span>Smooth</span></label
+                ><label><input type="radio" name="road" data-k="road" value="mixed" /><span>Typical</span></label
+                ><label
+                  ><input type="radio" name="road" data-k="road" value="rough" /><span>Rough, unpaved</span></label
+                >
+              </div>
+              <div class="l gap" id="paceL">How you drive</div>
+              <div class="seg" role="radiogroup" aria-labelledby="paceL">
+                <label><input type="radio" name="pace" data-k="pace" value="relaxed" /><span>Relaxed</span></label
+                ><label><input type="radio" name="pace" data-k="pace" value="normal" /><span>Normal</span></label
+                ><label><input type="radio" name="pace" data-k="pace" value="brisk" /><span>Fast</span></label>
+              </div>
+            </details>
+
+            <details class="card" id="dMore">
+              <summary>
+                Battery limits and prices<span class="sum" id="sumMore"></span
+                ><svg class="i"><use href="#i-down" /></svg>
+              </summary>
+              <div class="sl">
+                <label class="l" for="reserve">Never go below</label><output></output
+                ><input type="range" id="reserve" min="5" max="35" data-k="reserve" data-u="%" />
+              </div>
+              <p class="hint">
+                A safety margin for detours, jams and closed chargers. 15% or more is sensible in the hills.
+              </p>
+              <div class="sl gap">
+                <label class="l" for="health">Battery health</label><output></output
+                ><input type="range" id="health" min="60" max="100" data-k="health" data-u="%" />
+              </div>
+              <div class="sl gap">
+                <label class="l" for="adjust">Adjust energy use</label><output></output
+                ><input type="range" id="adjust" min="-20" max="40" data-k="adjust" data-u="%" data-sign />
+              </div>
+              <p class="hint">
+                If your car usually uses more than this tool predicts, raise it until the numbers match.
+              </p>
+              <div class="row gap">
+                <div>
+                  <label class="l" for="pPub">Fast charging, Rs/unit</label
+                  ><input
+                    class="field"
+                    id="pPub"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="200"
+                    step="0.5"
+                    data-k="pPub"
+                  />
+                </div>
+                <div>
+                  <label class="l" for="pHome">Home charging, Rs/unit</label
+                  ><input
+                    class="field"
+                    id="pHome"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="200"
+                    step="0.5"
+                    data-k="pHome"
+                  />
+                </div>
+                <div>
+                  <label class="l" for="pPet">Petrol, Rs/litre</label
+                  ><input class="field" id="pPet" type="number" inputmode="decimal" min="0" max="1000" data-k="pPet" />
+                </div>
+                <div>
+                  <label class="l" for="kmpl">Petrol car, km/litre</label
+                  ><input
+                    class="field"
+                    id="kmpl"
+                    type="number"
+                    inputmode="decimal"
+                    min="1"
+                    max="60"
+                    step="0.5"
+                    data-k="kmpl"
+                  />
+                </div>
+              </div>
+            </details>
+            <p class="note" id="about"></p>
+          </section>
+
+          <section id="vBusy" class="card busy" hidden aria-live="polite">
+            <h2 id="busyT"></h2>
+            <ul id="busyL"></ul>
+          </section>
+
+          <section id="vResult" hidden>
+            <div class="rh">
+              <button class="iconbtn" data-act="edit" aria-label="Edit trip">
+                <svg class="i"><use href="#i-back" /></svg>
+              </button>
+              <div style="flex: 1; min-width: 0">
+                <h2 id="rTitle"></h2>
+                <p id="rSub"></p>
+              </div>
+            </div>
+            <div class="seg dir" id="dirSeg" role="radiogroup" aria-label="Direction" hidden>
+              <label><input type="radio" name="dir" value="go" /><span>Going</span></label
+              ><label><input type="radio" name="dir" value="back" /><span>Coming back</span></label>
+            </div>
+            <div class="answer">
+              <div id="rVerdict" aria-live="polite"></div>
+              <div class="nums" id="rNums"></div>
+            </div>
+            <div class="acts">
+              <button data-act="gmaps">
+                <svg class="i"><use href="#i-nav" /></svg>Google Maps</button
+              ><button data-act="save">
+                <svg class="i"><use href="#i-save" /></svg>Save</button
+              ><button data-act="share">
+                <svg class="i"><use href="#i-share" /></svg>Share</button
+              ><button data-act="print">
+                <svg class="i"><use href="#i-print" /></svg>Print
+              </button>
+            </div>
+            <div class="subtabs" id="subtabs" role="tablist" aria-label="Trip details">
+              <button role="tab" id="st-drive" data-act="sub" data-sub="drive" aria-controls="p-drive">
+                Your drive</button
+              ><button role="tab" id="st-notes" data-act="sub" data-sub="notes" aria-controls="p-notes">
+                Good to know<span class="cnt" id="nCnt" hidden></span></button
+              ><button role="tab" id="st-costs" data-act="sub" data-sub="costs" aria-controls="p-costs">
+                Energy and cost
+              </button>
+            </div>
+
+            <div class="pane" id="p-drive" role="tabpanel" aria-labelledby="st-drive">
+              <div class="card no-print">
+                <div class="sl">
+                  <label class="l" for="what" id="whatL">Battery when you leave</label><output></output
+                  ><input type="range" id="what" min="10" max="100" data-u="%" data-batt />
+                </div>
+                <p class="hint" id="whatHint"></p>
+                <div id="chartSlot"></div>
+              </div>
+              <div class="card" id="rRoutes" hidden></div>
+              <div class="card no-print">
+                <h2 id="modeL">Charging stops</h2>
+                <div class="seg" id="modeSeg" role="radiogroup" aria-labelledby="modeL">
+                  <label><input type="radio" name="mode" data-k="mode" value="fewest" /><span>Fewest stops</span></label
+                  ><label
+                    ><input type="radio" name="mode" data-k="mode" value="quick" /><span>Quickest trip</span></label
+                  >
+                </div>
+                <label class="sw" style="margin-top: 12px"
+                  ><span>Avoid charger queues<small>Prefer places with several fast chargers</small></span
+                  ><input type="checkbox" role="switch" data-k="calm"
+                /></label>
+              </div>
+              <div class="card">
+                <div id="rMeal" aria-live="polite"></div>
+                <ol class="tl" id="rTl"></ol>
+                <div id="rReset"></div>
+              </div>
+            </div>
+            <div class="pane off" id="p-notes" role="tabpanel" aria-labelledby="st-notes">
+              <div class="card"><ul class="alerts" id="rAlerts"></ul></div>
+              <div class="card" id="wxCard">
+                <h2>Weather on the way</h2>
+                <div class="wx" id="rWx"></div>
+              </div>
+            </div>
+            <div class="pane off" id="p-costs" role="tabpanel" aria-labelledby="st-costs">
+              <div class="card" id="rCost"></div>
+              <div class="card" id="rEnergy"></div>
+              <details class="card" id="dCmp">
+                <summary>
+                  <span style="flex: 1">Compare all cars on this trip</span><svg class="i"><use href="#i-down" /></svg>
+                </summary>
+                <div id="rCmp"></div>
+              </details>
+              <details class="card" id="dKm">
+                <summary>
+                  <span style="flex: 1">Battery and height by distance</span><svg class="i"><use href="#i-down" /></svg>
+                </summary>
+                <div id="rKm"></div>
+              </details>
+            </div>
+            <p class="note">
+              These are estimates. Charger positions come from a fixed list, not live status, so phone ahead before you
+              depend on one.
+            </p>
+          </section>
+
+          <section id="vLive" hidden>
+            <div class="rh">
+              <div style="flex: 1; min-width: 0">
+                <h2 id="lvT"></h2>
+                <p>Live trip</p>
+              </div>
+              <button class="btn sm" data-act="endlive">End trip</button>
+            </div>
+            <div class="answer">
+              <div id="lvS" aria-live="polite"></div>
+              <div class="nums" id="lvN"></div>
+            </div>
+            <div class="card" style="border-top: 0">
+              <div class="sl">
+                <label class="l" for="lvB">Battery now</label><output></output
+                ><input type="range" id="lvB" min="0" max="100" data-u="%" data-batt />
+              </div>
+              <p class="hint" id="lvBh"></p>
+              <div class="sl gap">
+                <label class="l" for="lvKm">Where you are</label><span id="lvKmO"></span
+                ><input type="range" id="lvKm" min="0" max="1" />
+              </div>
+              <p class="hint" id="lvGps"></p>
+            </div>
+            <div id="lvStops"></div>
+            <div id="liveSlot"></div>
+            <p class="note">
+              Keep this page open while you drive, and let a passenger update it. It works without internet once the
+              trip has loaded.
+            </p>
+          </section>
+
+          <section id="vRange" hidden>
+            <div class="card">
+              <h2 class="big">How far can I go?</h2>
+              <div class="l">Starting from</div>
+              <div id="rangeCombo"></div>
+              <div class="sl gap">
+                <label class="l" for="rgS">Battery when you leave</label><output></output
+                ><input type="range" id="rgS" min="10" max="100" data-k="start" data-u="%" data-batt />
+              </div>
+              <div class="sl gap">
+                <label class="l" for="rgR">Never go below</label><output></output
+                ><input type="range" id="rgR" min="5" max="35" data-k="reserve" data-u="%" />
+              </div>
+              <p class="hint" id="rangeCar"></p>
+            </div>
+            <div class="card" id="rangeOut" aria-live="polite"></div>
+          </section>
+
+          <section id="vNear" hidden>
+            <div class="card">
+              <h2 class="big">Find a charger near you</h2>
+              <div class="l">Search around</div>
+              <div id="nearCombo"></div>
+              <div class="sl gap">
+                <label class="l" for="nearSoc">Battery now</label><output></output
+                ><input type="range" id="nearSoc" min="1" max="100" data-k="nearSoc" data-u="%" data-batt />
+              </div>
+              <div class="l gap" id="kwL">Charger power</div>
+              <div class="seg" role="radiogroup" aria-labelledby="kwL">
+                <label><input type="radio" name="kw" data-k="nearKw" value="0" /><span>Any</span></label
+                ><label><input type="radio" name="kw" data-k="nearKw" value="40" /><span>40 kW+</span></label
+                ><label><input type="radio" name="kw" data-k="nearKw" value="60" /><span>60 kW+</span></label
+                ><label><input type="radio" name="kw" data-k="nearKw" value="100" /><span>100 kW+</span></label>
+              </div>
+              <p class="hint" id="nearCar"></p>
+            </div>
+            <div class="card" id="nearOut" aria-live="polite"></div>
+            <div class="card" id="nearBad" hidden></div>
+          </section>
+
+          <section id="vSaved" hidden>
+            <div class="card">
+              <h2 class="big">Saved trips</h2>
+              <div id="savedOut"></div>
+            </div>
+          </section>
+          <p class="credit">
+            Tool by <a href="https://aayush-chand.com.np/" target="_blank" rel="noopener">Aayush Chand</a>
+          </p>
+        </div>
+        <div class="foot" id="foot"><button class="btn pri" id="mainBtn" data-act="plan">Plan my trip</button></div>
+      </aside>
+
+      <main class="stage" id="stage">
+        <div class="legend" id="legend" hidden></div>
+        <div class="pick" id="pick" hidden>
+          <span id="pickT"></span><button class="btn sm" data-act="pickx">Cancel</button>
+        </div>
+        <div id="map"></div>
+        <div class="chart" id="chart" hidden></div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <dialog id="dlg" aria-labelledby="dlgT">
+      <form method="dialog" id="cf">
+        <h2 id="dlgT">Your own car</h2>
+        <p class="hint" style="margin: 0 0 14px">You'll find these in the car's manual or brochure.</p>
+        <label class="l" for="cName">Name</label><input class="field" id="cName" maxlength="40" />
+        <div class="row gap">
+          <div>
+            <label class="l" for="cCap">Usable battery, kWh</label
+            ><input class="field" id="cCap" type="number" inputmode="decimal" min="8" max="400" step="0.1" required />
+          </div>
+          <div>
+            <label class="l" for="cM">Empty weight, kg</label
+            ><input class="field" id="cM" type="number" inputmode="numeric" min="500" max="16000" required />
+          </div>
+          <div>
+            <label class="l" for="cDc">Fastest DC charging, kW</label
+            ><input class="field" id="cDc" type="number" inputmode="numeric" min="5" max="400" required />
+          </div>
+          <div>
+            <label class="l" for="cBody">Body shape</label
+            ><select class="field" id="cBody">
+              <option value="0.68">Hatchback or sedan</option>
+              <option value="0.78">SUV</option>
+              <option value="0.98">Boxy 4×4</option>
+              <option value="1.75">Van or microbus</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px">
+          <button class="btn" value="x" formnovalidate>Cancel</button
+          ><button class="btn pri" value="ok">Use this car</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

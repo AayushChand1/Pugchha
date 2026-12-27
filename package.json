@@ -1,0 +1,13 @@
+{
+  "name": "pugchha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EV trip planner for Nepal: check whether your electric car can make a trip, hills included, and where to charge.",
+  "author": "Aayush Chand (https://aayush-chand.com.np/)",
+  "homepage": "https://github.com/AayushChand1/Pugchha",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/*.test.js",
+    "format": "npx prettier --write index.html \"css/*.css\" \"js/**/*.js\" \"tests/*.js\" \"scripts/*.js\""
+  }
+}

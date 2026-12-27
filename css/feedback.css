@@ -1,0 +1,138 @@
+/* Toast, loading steps, charger lists, dialog and notes. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + var(--bar));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--surface);
+  padding: 13px 20px;
+  border-radius: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  z-index: 60;
+  box-shadow: var(--shadow);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+.busy h2 {
+  font-size: 22px !important;
+  letter-spacing: -0.015em;
+}
+.busy li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 46px;
+  color: var(--muted);
+}
+.busy ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.busy li.on {
+  color: var(--ink);
+  font-weight: 600;
+}
+.busy li.done {
+  color: var(--ok);
+}
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--line2);
+  flex: none;
+}
+.on .dot {
+  border-color: var(--pine);
+  border-top-color: transparent;
+  animation: sp 0.8s linear infinite;
+}
+.done .dot {
+  background: var(--pine);
+  border-color: var(--pine);
+}
+@keyframes sp {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.st {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 12px;
+}
+.st:first-child,
+.card > h2 + .st {
+  border-top: 0;
+  padding-top: 0;
+}
+.st h3 {
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.st .hd {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+}
+.st .hd b {
+  white-space: nowrap;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.nb {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--marigold);
+  color: var(--marigold-ink);
+  font-size: 14px;
+  line-height: 1;
+  margin-right: 9px;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 16px;
+}
+dialog {
+  border: 0;
+  border-radius: 20px;
+  padding: 28px;
+  background: var(--surface);
+  color: var(--ink);
+  width: min(460px, calc(100vw - 24px));
+  box-shadow: var(--shadow);
+  max-height: calc(100dvh - 24px);
+}
+dialog::backdrop {
+  background: rgba(8, 16, 14, 0.55);
+}
+dialog h2 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.note {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+}
+.credit {
+  font-size: 14.5px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 16px;
+}
+.credit a {
+  display: inline-block;
+  padding: 10px 4px;
+  font-weight: 600;
+}

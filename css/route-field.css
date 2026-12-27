@@ -1,0 +1,153 @@
+/* start, stops and destination in one field */
+.routebox {
+  position: relative;
+}
+.route {
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  background: var(--surface);
+  padding-right: 48px;
+}
+.pt {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: start;
+  position: relative;
+}
+.pt + .pt::after {
+  content: '';
+  position: absolute;
+  left: 44px;
+  right: 0;
+  top: 0;
+  border-top: 1px solid var(--line);
+}
+.pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  justify-self: center;
+  margin-top: 18px;
+  border: 4px solid var(--hi);
+  background: var(--surface);
+  z-index: 1;
+}
+.pin.b {
+  border-color: var(--low);
+}
+.pin.v {
+  border-color: var(--rock);
+}
+.pt:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 36px;
+  bottom: -14px;
+  border-left: 2px dotted var(--edge);
+}
+.route .field {
+  border-color: transparent;
+  background: none;
+  min-height: 50px;
+  padding-left: 2px;
+  font-weight: 500;
+}
+.route .field:focus {
+  outline: 0;
+}
+.route:focus-within {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px var(--pine-soft);
+}
+.route .pt > .iconbtn {
+  margin-top: 3px;
+}
+.route .pt > .iconbtn svg {
+  width: 17px;
+  height: 17px;
+}
+.pt:not(:first-child):not(:last-child) .clr {
+  display: none;
+}
+#retBox {
+  padding: 4px 0 2px;
+}
+#retSocBox {
+  margin-top: 14px;
+}
+.swapbtn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  margin-top: -22px;
+}
+.combo {
+  position: relative;
+}
+.combo .field {
+  padding-right: 42px;
+  text-overflow: ellipsis;
+}
+.combo .clr {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+}
+.route .combo .clr {
+  top: 3px;
+}
+.combo .clr svg {
+  width: 17px;
+  height: 17px;
+}
+.list {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  background: var(--surface);
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  max-height: 340px;
+  overflow: auto;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+}
+.route .list {
+  left: -44px;
+  right: -48px;
+}
+.list li {
+  padding: 8px 12px;
+  border-radius: 9px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  min-height: 46px;
+  line-height: 1.3;
+}
+.list li[aria-selected='true'],
+.list li[role='option']:hover {
+  background: var(--pine-soft);
+}
+.list li small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.list .grp {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  min-height: 0;
+  padding: 12px 12px 4px;
+  cursor: default;
+}
+.list svg {
+  color: var(--muted);
+}

@@ -1,0 +1,42 @@
+/* The printed trip sheet. */
+@media print {
+  body {
+    background: #fff;
+  }
+  .app,
+  .side {
+    display: block;
+    height: auto;
+  }
+  .stage,
+  .rail,
+  .top .iconbtn,
+  .rh .iconbtn,
+  .acts,
+  .subtabs,
+  .foot,
+  .mini,
+  .no-print,
+  .toast {
+    display: none !important;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  .pane.off {
+    display: block;
+  }
+  .pane {
+    min-height: 0;
+  }
+  .verdict {
+    border: 1px solid #888;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .card,
+  .verdict,
+  .tl > li {
+    break-inside: avoid;
+  }
+}

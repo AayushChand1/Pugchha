@@ -1,0 +1,374 @@
+/* the drive, told by kilometre stones */
+.tl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.tl::before {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 20px;
+  bottom: 44px;
+  width: 2px;
+  background: var(--line2);
+}
+.tl > li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  position: relative;
+}
+.stone {
+  width: 48px;
+  height: 52px;
+  border-radius: 24px 24px 6px 6px;
+  background: var(--surface);
+  border: 2px solid var(--rock);
+  overflow: hidden;
+  text-align: center;
+  line-height: 1;
+}
+.stone i {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 0 3px;
+  background: var(--rock);
+  color: #10201c;
+}
+.stone b {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  padding-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.stop .stone i {
+  background: var(--marigold);
+  color: var(--marigold-ink);
+}
+.stop .stone {
+  border-color: var(--marigold);
+}
+.tl .leg {
+  min-height: 40px;
+  color: var(--muted);
+  font-size: 14.5px;
+  padding: 10px 0 18px;
+}
+.tl h4 {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+  padding-top: 2px;
+}
+.tl .meta {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.chg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 12px;
+  font-weight: 650;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.chg .bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 6px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.chg .bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--rock);
+  border-right: 2px solid var(--surface);
+}
+.chg .bar b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--marigold);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.facts dt {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.facts dd {
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+.plan-b {
+  font-size: 14.5px;
+  line-height: 1.45;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--sunk);
+  margin: 8px 0;
+}
+.plan-b b {
+  font-weight: 600;
+}
+.plan-b.no {
+  background: var(--bad-bg);
+}
+.walk {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.walk b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-left: -8px;
+}
+.mini .linkbtn {
+  font-size: 14.5px;
+}
+.leaflet-popup-content .mini {
+  margin-left: 0 !important;
+}
+.alts {
+  border: 1px solid var(--line2);
+  border-radius: 13px;
+  margin: 8px 0 10px;
+  overflow: hidden;
+}
+.alts button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 11px 14px;
+  min-height: 48px;
+  line-height: 1.35;
+}
+.alts button:first-child {
+  border-top: 0;
+}
+.alts button:hover {
+  background: var(--pine-soft);
+}
+.alts b {
+  font-weight: 600;
+}
+.alts small {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.alts button.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+.alts .end {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.alerts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.alerts li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.alerts svg.i {
+  width: 23px;
+  height: 23px;
+}
+.alerts .warn svg {
+  color: var(--mid);
+}
+.alerts .bad svg {
+  color: var(--low);
+}
+.alerts .info svg {
+  color: var(--pine);
+}
+.alerts b {
+  display: block;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+}
+.wx {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.wx b {
+  display: block;
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--ink);
+  margin: 3px 0 1px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+th {
+  font-weight: 500;
+  color: var(--muted);
+  text-align: left;
+  font-size: 14.5px;
+}
+td,
+th {
+  padding: 10px 4px 10px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.4;
+}
+td.n,
+th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-right: 0;
+  padding-left: 8px;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+tr.me td {
+  background: var(--pine-soft);
+}
+td b {
+  font-weight: 650;
+}
+.tag {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--sunk);
+  color: var(--muted);
+}
+.tag.ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.tag.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.tag.bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.eb {
+  display: flex;
+  height: 12px;
+  gap: 2px;
+  margin: 16px 0 8px;
+}
+.eb i {
+  border-radius: 3px;
+  min-width: 3px;
+}
+.key {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+.tipbox {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  background: var(--pine-soft);
+  border-radius: 13px;
+  padding: 14px;
+  margin: 4px 0 20px;
+  font-size: 15px;
+}
+.tipbox b {
+  display: block;
+  font-weight: 600;
+}
+.tipbox svg {
+  color: var(--pine);
+}
+.nums.two {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0;
+  margin-bottom: 8px;
+}
+.nums.two > div {
+  background: var(--sunk);
+  border-radius: 13px;
+  padding: 14px 16px;
+}
+.nums.two b {
+  font-size: 26px;
+}
+.grpH {
+  font-size: 17px;
+  font-weight: 650;
+  margin: 22px 0 2px;
+}
+.res {
+  border: 0;
+  background: var(--pine-soft);
+  border-radius: var(--r);
+  padding: 18px 20px !important;
+  margin-bottom: 22px;
+}
+.res h2 {
+  margin-bottom: 2px;
+}
+.res + .card {
+  border-top: 0;
+  padding-top: 0;
+}

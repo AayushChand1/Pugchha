@@ -1,0 +1,209 @@
+/* map furniture */
+.leaflet-container {
+  font: inherit;
+  font-size: 15px;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--ink);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.leaflet-popup-content {
+  margin: 16px 18px;
+  line-height: 1.4;
+  min-width: 210px;
+}
+.leaflet-popup-content h4 {
+  margin: 0 18px 3px 0;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.leaflet-popup-content .btn {
+  color: var(--ink);
+}
+.leaflet-popup-content .btn.pri {
+  color: var(--pine-ink);
+}
+.leaflet-container a.leaflet-popup-close-button {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  font-size: 20px;
+  color: var(--muted);
+}
+.leaflet-tooltip {
+  font:
+    500 14px 'Anek Latin',
+    system-ui,
+    sans-serif;
+  background: var(--ink);
+  color: var(--surface);
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 10px;
+  box-shadow: var(--shadow);
+}
+.leaflet-tooltip::before {
+  display: none;
+}
+.leaflet-control-scale-line {
+  background: color-mix(in srgb, var(--surface) 82%, transparent) !important;
+  color: var(--ink) !important;
+  border-color: var(--muted) !important;
+  text-shadow: none !important;
+  font-size: 13px;
+}
+.leaflet-touch .leaflet-bar,
+.leaflet-bar,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-control-layers {
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow) !important;
+  overflow: hidden;
+}
+.leaflet-bar a,
+.leaflet-control-layers {
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.leaflet-touch .leaflet-bar a,
+.leaflet-bar a {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+}
+.leaflet-control-layers-expanded {
+  padding: 12px 16px 12px 12px !important;
+  line-height: 2;
+}
+.leaflet-control-layers-toggle {
+  width: 44px !important;
+  height: 44px !important;
+  background-size: 22px !important;
+}
+:root[data-theme='dark'] .leaflet-control-layers-toggle {
+  filter: invert(1);
+}
+.leaflet-right .leaflet-control {
+  margin-right: 16px;
+}
+.leaflet-left .leaflet-control {
+  margin-left: 16px;
+}
+.leaflet-bottom .leaflet-control {
+  margin-bottom: 14px;
+}
+.leaflet-bottom .leaflet-control.leaflet-control-attribution {
+  margin: 0;
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--surface) 82%, transparent) !important;
+  color: var(--muted);
+  font-size: 11px;
+}
+.leaflet-control-attribution a {
+  color: var(--muted);
+}
+:root[data-theme='dark'] .topo {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.86) saturate(0.6);
+}
+.mk {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  color: #fff;
+}
+.mk.a {
+  background: #0b6b57;
+}
+.mk.z {
+  background: #d23b32;
+}
+.mk.w {
+  background: #fff;
+  border-color: #10201c;
+  border-width: 5px;
+}
+.mk.s {
+  background: #ffb81f;
+  color: #2b1d00;
+}
+.mk.x {
+  background: #10201c;
+}
+.mk.u {
+  background: #fff;
+  color: #a92620;
+  border-color: #a92620;
+  font-size: 16px;
+}
+.mk.me {
+  background: #2b68b8;
+  border-width: 4px;
+  box-shadow:
+    0 0 0 7px rgba(43, 104, 184, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.legend {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 5;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 9px 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  display: flex;
+  gap: 2px 14px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 32px);
+}
+.legend b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.pick {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  z-index: 6;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 14px;
+  padding: 8px 8px 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  width: max-content;
+  max-width: calc(100% - 24px);
+}
+.pick .btn {
+  color: var(--ink);
+}
+.nomap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+}
